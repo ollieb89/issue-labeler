@@ -1,0 +1,81 @@
+# Issue Labeler Config
+# Place this file at .github/issue-labeler.yml in your repo
+# Each label has: name, color (hex), description, keywords (array)
+
+labels:
+  - name: bug
+    color: d73a4a
+    description: Something is not working
+    keywords:
+      - bug
+      - error
+      - broken
+      - crash
+      - fail
+      - exception
+      - not working
+      - regression
+
+  - name: feature
+    color: 0075ca
+    description: New feature or request
+    keywords:
+      - feature
+      - request
+      - enhancement
+      - add support
+      - implement
+      - new option
+      - would be nice
+
+  - name: documentation
+    color: 0075ca
+    description: Documentation improvements
+    keywords:
+      - docs
+      - documentation
+      - readme
+      - typo
+      - unclear
+      - wiki
+
+  - name: question
+    color: d876e3
+    description: Further information is requested
+    keywords:
+      - question
+      - how to
+      - help
+      - confused
+      - clarify
+
+  - name: security
+    color: e4e669
+    description: Security vulnerability or concern
+    keywords:
+      - security
+      - vulnerability
+      - cve
+      - exploit
+      - injection
+
+  - name: performance
+    color: f9d0c4
+    description: Performance related issue
+    keywords:
+      - slow
+      - performance
+      - memory leak
+      - cpu
+      - optimize
+      - latency
+
+  - name: dependencies
+    color: 0366d6
+    description: Dependency related
+    keywords:
+      - dependency
+      - upgrade
+      - outdated
+      - package
+      - npm
