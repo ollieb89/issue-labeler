@@ -1,35 +1,21 @@
 name: 'Issue Labeler'
-description: 'Automatically label GitHub issues based on title and body content using keyword rules'
+description: 'Auto-label GitHub issues by title/body keyword matching'
 author: 'ollieb89'
-
 branding:
   icon: 'tag'
   color: 'blue'
-
 inputs:
   token:
     description: 'GitHub token'
-    required: false
-    default: ${{ github.token }}
+    required: true
   config-path:
-    description: 'Path to label config file'
+    description: 'Path to label config JSON'
     required: false
-    default: '.github/issue-labeler.yml'
-  sync-labels:
-    description: 'Create labels in repo if they do not exist'
-    required: false
-    default: 'true'
-  comment:
-    description: 'Post a comment when labels are applied'
+    default: '.github/labeler.json'
+  dry-run:
+    description: 'Log labels without applying them'
     required: false
     default: 'false'
-
-outputs:
-  labels-applied:
-    description: 'Comma-separated list of labels that were applied'
-  label-count:
-    description: 'Number of labels applied'
-
 runs:
   using: 'node20'
   main: 'dist/index.js'

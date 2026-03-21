@@ -1,86 +1,64 @@
-# 🏷️ Issue Labeler
+# issue-labeler
 
-> Automatically label GitHub issues based on title and body content using keyword rules.
+> Auto-label GitHub issues by title/body keyword matching.
 
 [![CI](https://github.com/ollieb89/issue-labeler/actions/workflows/ci.yml/badge.svg)](https://github.com/ollieb89/issue-labeler/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## Features
+## What it does
 
-- 🏷️ Auto-labels issues on open, edit, or reopen
-- 🔧 Fully configurable via `.github/issue-labeler.yml`
-- 🎨 Auto-creates missing labels with correct colors
-- 📊 GitHub Actions summary with results
-- 💬 Optional comment when labels are applied
-- ⚡ Zero runtime deps (ncc bundled)
+Automatically applies labels to new issues based on keyword matches in the title and body. Configure rules in a JSON file, supports dry-run mode.
 
 ## Usage
 
 ```yaml
-name: Issue Labeler
-
+name: Label Issues
 on:
   issues:
-    types: [opened, edited, reopened]
+    types: [opened, edited]
 
 jobs:
   label:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: ollieb89/issue-labeler@v1
+      - uses: ollieb89/issue-labeler@v1.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          config-path: .github/labeler.json
+          dry-run: false
+```
+
+## Configuration
+
+Create `.github/labeler.json`:
+
+```json
+[
+  { "label": "bug", "keywords": ["bug", "error", "broken", "crash"] },
+  { "label": "enhancement", "keywords": ["feature", "enhancement", "improve"] },
+  { "label": "documentation", "keywords": ["docs", "documentation", "readme"] }
+]
 ```
 
 ## Inputs
 
-| Input | Description | Default |
-|-------|-------------|---------|
-| `token` | GitHub token | `${{ github.token }}` |
-| `config-path` | Path to config file | `.github/issue-labeler.yml` |
-| `sync-labels` | Create labels if missing | `true` |
-| `comment` | Post comment when labeling | `false` |
+| Input | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `token` | ✅ | — | GitHub token |
+| `config-path` | ❌ | `.github/labeler.json` | Path to label config |
+| `dry-run` | ❌ | `false` | Log without applying |
 
-## Outputs
+## Features
 
-| Output | Description |
-|--------|-------------|
-| `labels-applied` | Comma-separated applied labels |
-| `label-count` | Number of labels applied |
+- 🏷️ Keyword-based label matching
+- 🔍 Searches both title and body
+- 🔤 Case-insensitive matching
+- 🚫 No duplicate labels
+- 🧪 Dry-run mode
 
-## Config File
+## Keywords
 
-Create `.github/issue-labeler.yml` in your repo:
-
-```yaml
-labels:
-  - name: bug
-    color: d73a4a
-    description: Something is not working
-    keywords:
-      - bug
-      - error
-      - broken
-      - crash
-
-  - name: feature
-    color: 0075ca
-    description: New feature or request
-    keywords:
-      - feature
-      - request
-      - enhancement
-```
-
-> If no config file is found, built-in defaults are used covering: `bug`, `feature`, `documentation`, `question`, `security`, `performance`, `dependencies`, `ci/cd`.
+github-actions, issue-labeler, automation, label, github, developer-tools, ci-cd
 
 ## License
 
-MIT © [ollieb89](https://github.com/ollieb89)
-
----
-
-## 🔐 Level Up Your Security
-
-Using GitHub Actions? Grab the **[GitHub Actions Security Checklist](https://trivexia.gumroad.com/l/bfsbud)** — 50+ battle-tested checks covering secrets management, supply chain attacks, permission scoping, and runner hardening.
+MIT © 2026 ollieb89
